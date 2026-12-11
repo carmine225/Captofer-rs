@@ -1,30 +1,27 @@
-use eframe::egui::{self, response};
+use eframe::egui;
 use std::path;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum OutputKind {
     Mp4,
     Mkv,
-    mov,
+    Mov,
     Mp3,
     Opus,
-    flac,
+    Flac,
 }
 
 impl OutputKind {
-    const VIDEO: [Self; 3] = [Self::Mp4, Self::Mkv, Self::mov];
-    const AUDIO: [Self; 3] = [Self::Mp3, Self::Opus, Self::flac];
-    fn is_audio_only(self) -> bool {
-        Self::AUDIO.contains(&self)
-    }
+    const VIDEO: [Self; 3] = [Self::Mp4, Self::Mkv, Self::Mov];
+    const AUDIO: [Self; 3] = [Self::Mp3, Self::Opus, Self::Flac];
     fn label(self) -> &'static str {
         match self {
             Self::Mp4 => "MP4",
             Self::Mkv => "MKV",
-            Self::mov => "MOV",
+            Self::Mov => "MOV",
             Self::Mp3 => "MP3",
             Self::Opus => "Opus",
-            Self::flac => "FLAC",
+            Self::Flac => "FLAC",
         }
     }
 }
