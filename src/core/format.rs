@@ -1,4 +1,6 @@
 use serde::Deserialize;
+#[cfg(windows)]
+use std::os::windows::process::CommandExt;
 use std::{collections::BTreeMap, process::Command, sync::mpsc};
 
 #[derive(Deserialize)]
@@ -78,9 +80,11 @@ pub fn fetch(
 ) -> mpsc::Receiver<Result<Available, String>> {
     let (tx, rx) = mpsc::channel();
     std::thread::spawn(move || {
-        let out = Command::new("yt-dlp")
-            .args(["-J", "--no-playlist", "--", &url])
-            .output();
+        let mut cmd = Command::new("yt-dlp");
+        #[cfg(windows)]
+        cmd.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+
+        let out = cmd.args(["-J", "--no-playlist", "--", &url]).output();
         let res = match out {
             Ok(o) if o.status.success() => parse(&o.stdout),
             Ok(o) => Err(String::from_utf8_lossy(&o.stderr).into_owned()),
