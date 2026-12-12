@@ -1,3 +1,4 @@
+mod core;
 mod ui;
 use eframe::egui;
 
@@ -8,5 +9,5 @@ fn main() {
     };
 
     let ui = ui::Ui::new();
-    let _ = eframe::run_native("Captofer", options, Box::new(|_cc| Ok(Box::new(ui))));
+    let _ = eframe::run_native("Captofer", options, Box::new(|_| Ok(Box::new(ui))));
 }
